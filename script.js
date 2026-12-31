@@ -1,6 +1,6 @@
 class WeatherApp {
     constructor() {
-        this.API_KEY = "af9df8c432b34fb885f2389dfe14ffb0";
+        this.API_KEY = window.WEATHER_API_KEY || "";
         this.currentUnit = 'metric';
         this.searchTimeout = null;
         this.init();
@@ -112,7 +112,7 @@ class WeatherApp {
             clearTimeout(this.searchTimeout);
         }
 
-        if (query.length < 2) {
+        if (!this.API_KEY || query.length < 2) {
             this.hideSuggestions();
             return;
         }
@@ -196,6 +196,11 @@ class WeatherApp {
     }
 
     async searchWeather(query) {
+        if (!this.API_KEY) {
+            this.showError('Add your OpenWeatherMap API key in config.js to load weather data.');
+            return;
+        }
+
         if (!query.trim()) {
             this.showError('Please enter a city name.');
             return;
@@ -222,6 +227,12 @@ class WeatherApp {
     }
 
     async getWeatherByCoords(lat, lon) {
+        if (!this.API_KEY) {
+            this.hideLoading();
+            this.showError('Add your OpenWeatherMap API key in config.js to load weather data.');
+            return;
+        }
+
         try {
             const [currentWeather, forecast] = await Promise.all([
                 fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${this.API_KEY}&units=${this.currentUnit}`),

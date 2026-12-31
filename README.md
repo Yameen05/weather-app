@@ -54,12 +54,14 @@ A modern, responsive weather application built with vanilla JavaScript, featurin
 
 2. **Add your API key**
 
-   - Open `script.js`
-   - Replace `"af9df8c432b34fb885f2389dfe14ffb0"` with your OpenWeatherMap API key
+   - Copy `config.example.js` to `config.js`
+   - Put your OpenWeatherMap API key in `config.js`
 
    ```javascript
-   this.API_KEY = "your_api_key_here";
+   window.WEATHER_API_KEY = "your_api_key_here";
    ```
+
+   `config.js` is in `.gitignore`, so your key stays on your computer. Don't deploy it to a public site: anyone can read a key that the browser loads.
 
 3. **Launch the application**
 
